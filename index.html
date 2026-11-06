@@ -1,0 +1,90 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenda tu cita | Alfa & Omega Automotriz</title><style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}header{background:#111;color:#fff;text-align:center;padding:32px 15px;border-bottom:5px solid #d71920}.brand{font-size:30px;font-weight:bold}.brand b{color:#d71920}main{max-width:760px;margin:30px auto;padding:0 15px}.card{background:#fff;padding:28px;border-radius:14px;box-shadow:0 5px 25px #bbb}h1{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}label{font-weight:bold;font-size:14px;display:block;margin-bottom:6px}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}textarea{height:90px}button{width:100%;padding:15px;margin-top:20px;background:#d71920;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold}.success{display:none;margin-top:15px;padding:14px;background:#e7f7ea;color:#176b28;border-radius:8px}@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}</style></head><body>
+<header><div class="brand">ALFA <b>&amp;</b> OMEGA</div><div>Automotriz · Agenda tu cita en línea</div></header>
+<main><div class="card"><h1>Agenda tu cita</h1><p>Completa tus datos para solicitar una cita en Alfa &amp; Omega Automotriz.</p>
+<form id="f"><div class="grid">
+<div class="full"><label>Nombre completo *</label><input id="name" required></div>
+<div><label>Teléfono *</label><input id="phone" type="tel" required></div><div><label>Correo electrónico</label><input id="email" type="email"></div>
+<div><label>Vehículo *</label><input id="vehicle" placeholder="Marca y modelo" required></div><div><label>Placas</label><input id="plates"></div>
+<div><label>Fecha preferida *</label><input id="date" type="date" required></div><div><label>Hora preferida *</label><input id="time" type="time" required></div>
+<div class="full"><label>Servicio solicitado *</label><select id="service" required><option value="">Selecciona un servicio</option><option>Afinación mayor</option><option>Frenos</option><option>Suspensión</option><option>Diagnóstico automotriz</option><option>Sistema de enfriamiento</option><option>Marchas y alternadores</option><option>Otro servicio</option></select></div>
+<div class="full"><label>Comentarios adicionales</label><textarea id="notes"></textarea></div></div>
+<button>Solicitar cita</button><div class="success" id="ok">¡Solicitud recibida! Alfa &amp; Omega Automotriz confirmará tu cita.</div></form></div></main>
+<script>
+const d = document.getElementById("date");
+d.min = new Date().toISOString().slice(0, 10);
+
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const button = e.target.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Enviando solicitud...";
+
+  try {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const vehicle = document.getElementById("vehicle").value.trim();
+    const plates = document.getElementById("plates").value.trim();
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const service = document.getElementById("service").value;
+    const notes = document.getElementById("notes").value.trim();
+
+    // Crear fecha y hora de inicio
+    const start = `${date}T${time}:00`;
+
+    // Duración predeterminada: 1 hora
+    const [year, month, day] = date.split("-").map(Number);
+    const [hour, minute] = time.split(":").map(Number);
+    const localStart = new Date(year, month - 1, day, hour, minute, 0);
+    const localEnd = new Date(localStart.getTime() + 60 * 60 * 1000);
+
+    const pad = (n) => String(n).padStart(2, "0");
+    const end = `${localEnd.getFullYear()}-${pad(localEnd.getMonth() + 1)}-${pad(localEnd.getDate())}T${pad(localEnd.getHours())}:${pad(localEnd.getMinutes())}:00`;
+
+    const response = await fetch(
+      "https://kuemhhqsssfzrywkbgwz.supabase.co/functions/v1/google-calendar?action=create",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          summary: `${service} - ${name}`,
+          description:
+            `Cliente: ${name}\n` +
+            `Teléfono: ${phone}\n` +
+            `Correo: ${email || "No proporcionado"}\n` +
+            `Vehículo: ${vehicle}\n` +
+            `Placas: ${plates || "No proporcionadas"}\n` +
+            `Servicio: ${service}\n` +
+            `Comentarios: ${notes || "Sin comentarios"}`,
+          location: "Alfa & Omega Automotriz",
+          start,
+          end,
+          timeZone: "America/Monterrey",
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "No fue posible enviar la solicitud.");
+    }
+
+    document.getElementById("ok").style.display = "block";
+    e.target.reset();
+
+  } catch (error) {
+    console.error(error);
+    alert("No fue posible enviar tu solicitud. Por favor intenta nuevamente.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Solicitar cita";
+  }
+};
+</script>
+</body></html>
