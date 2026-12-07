@@ -1,276 +1,454 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agenda tu cita | Alfa & Omega Automotriz</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
-header{background:#111;color:#fff;text-align:center;padding:32px 15px;border-bottom:5px solid #d71920}
-.brand{font-size:30px;font-weight:bold}
-.brand b{color:#d71920}
-main{max-width:760px;margin:30px auto;padding:0 15px}
-.card{background:#fff;padding:28px;border-radius:14px;box-shadow:0 5px 25px #bbb}
-h1{margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.full{grid-column:1/-1}
-label{font-weight:bold;font-size:14px;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-textarea{height:90px}
-button{width:100%;padding:15px;margin-top:20px;background:#d71920;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-.success,.message{display:none;margin-top:15px;padding:14px;border-radius:8px}
-.success{background:#e7f7ea;color:#176b28}
-.message{background:#fff3cd;color:#765600}
-.help{font-size:13px;color:#666;margin-top:6px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+header {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 32px 15px;
+  border-bottom: 5px solid #d71920;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.brand b {
+  color: #d71920;
+}
+
+main {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px #bbb;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+textarea {
+  height: 90px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  background: #d71920;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.success, .message {
+  display: none;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.success {
+  background: #e7f7ea;
+  color: #176b28;
+}
+
+.message {
+  background: #fff3cd;
+  color: #765600;
+}
+
+.help {
+  font-size: 13px;
+  color: #666;
+  margin-top: 6px;
+}
+
+@media(max-width:600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="brand">ALFA <b>&amp;</b> OMEGA</div>
-<div>Automotriz · Agenda tu cita en línea</div>
+  <div class="brand">ALFA <b>&amp;</b> OMEGA</div>
+  <div>Automotriz · Agenda tu cita en línea</div>
 </header>
 
 <main>
 <div class="card">
-<h1>Agenda tu cita</h1>
-<p>Completa tus datos para reservar tu cita en Alfa &amp; Omega Automotriz.</p>
 
-<form id="f">
+<h1>Agenda tu cita</h1>
+
+<p>
+Completa tus datos para reservar tu cita en Alfa &amp; Omega Automotriz.
+</p>
+
+<form id="appointmentForm">
+
 <div class="grid">
 
-<div class="full">
-<label>Nombre completo *</label>
-<input id="name" required>
+  <div class="full">
+    <label>Nombre completo *</label>
+    <input id="name" type="text" required>
+  </div>
+
+  <div>
+    <label>Teléfono *</label>
+    <input id="phone" type="tel" required>
+  </div>
+
+  <div>
+    <label>Correo electrónico</label>
+    <input id="email" type="email">
+  </div>
+
+  <div>
+    <label>Marca del vehículo *</label>
+    <input id="brandVehicle" type="text" placeholder="Ej. Nissan" required>
+  </div>
+
+  <div>
+    <label>Modelo *</label>
+    <input id="model" type="text" placeholder="Ej. Versa" required>
+  </div>
+
+  <div>
+    <label>Año</label>
+    <input id="year" type="number" min="1950" max="2100" placeholder="Ej. 2020">
+  </div>
+
+  <div>
+    <label>Color</label>
+    <input id="color" type="text" placeholder="Ej. Blanco">
+  </div>
+
+  <div>
+    <label>Placas</label>
+    <input id="plates" type="text" placeholder="Número de placas">
+  </div>
+
+  <div>
+    <label>Fecha preferida *</label>
+    <input id="date" type="date" required>
+  </div>
+
+  <div>
+    <label>Hora disponible *</label>
+    <select id="time" required disabled>
+      <option value="">Primero selecciona una fecha</option>
+    </select>
+    <p class="help" id="scheduleHelp">
+      Selecciona una fecha para consultar los horarios.
+    </p>
+  </div>
+
+  <div class="full">
+    <label>Servicio solicitado *</label>
+    <select id="service" required>
+      <option value="">Selecciona un servicio</option>
+      <option value="Afinación mayor">Afinación mayor</option>
+      <option value="Frenos">Frenos</option>
+      <option value="Suspensión">Suspensión</option>
+      <option value="Diagnóstico automotriz">Diagnóstico automotriz</option>
+      <option value="Sistema de enfriamiento">Sistema de enfriamiento</option>
+      <option value="Marchas y alternadores">Marchas y alternadores</option>
+      <option value="Otro servicio">Otro servicio</option>
+    </select>
+  </div>
+
+  <div class="full">
+    <label>Comentarios adicionales</label>
+    <textarea id="notes" placeholder="Describe qué necesita tu vehículo"></textarea>
+  </div>
+
 </div>
 
-<div>
-<label>Teléfono *</label>
-<input id="phone" type="tel" required>
-</div>
+<button id="submitButton" type="submit">
+  Confirmar mi cita
+</button>
 
-<div>
-<label>Correo electrónico</label>
-<input id="email" type="email">
-</div>
-
-<div>
-<label>Marca del vehículo *</label>
-<input id="brandVehicle" required placeholder="Ej. Nissan">
-</div>
-
-<div>
-<label>Modelo *</label>
-<input id="model" required placeholder="Ej. Versa">
-</div>
-
-<div>
-<label>Año</label>
-<input id="year" type="number" min="1950" max="2100" placeholder="Ej. 2020">
-</div>
-
-<div>
-<label>Color</label>
-<input id="color" placeholder="Ej. Blanco">
-</div>
-
-<div>
-<label>Placas</label>
-<input id="plates" placeholder="Número de placas">
-</div>
-
-<div>
-<label>Fecha de la cita *</label>
-<input id="date" type="date" required>
-</div>
-
-<div>
-<label>Hora disponible *</label>
-<select id="time" required disabled>
-<option value="">Primero selecciona una fecha</option>
-</select>
-<p class="help" id="scheduleHelp">Selecciona una fecha para consultar los horarios.</p>
-</div>
-
-<div class="full">
-<label>Servicio solicitado *</label>
-<select id="service" required>
-<option value="">Selecciona un servicio</option>
-<option>Afinación mayor</option>
-<option>Frenos</option>
-<option>Suspensión</option>
-<option>Diagnóstico automotriz</option>
-<option>Sistema de enfriamiento</option>
-<option>Marchas y alternadores</option>
-<option>Otro servicio</option>
-</select>
-</div>
-
-<div class="full">
-<label>Comentarios adicionales</label>
-<textarea id="notes" placeholder="Describe brevemente qué necesita tu vehículo"></textarea>
-</div>
-
-</div>
-
-<button id="submitButton" type="submit">Confirmar mi cita</button>
-
-<div class="success" id="ok">
-<strong>¡Tu cita quedó registrada!</strong>
-<p id="successDetails">Te esperamos en Alfa &amp; Omega Automotriz.</p>
+<div class="success" id="successMessage">
+  <strong>¡Tu cita quedó registrada!</strong>
+  <p id="successDetails"></p>
 </div>
 
 <div class="message" id="errorMessage"></div>
+
 </form>
 </div>
 </main>
 
 <script>
+
+// =====================================
 // CONFIGURACIÓN DE SUPABASE
-const SUPABASE_URL = "https://kuemhhqsssfzrywkbgwz.supabase.co";
+// =====================================
 
-// Coloca aquí tu misma clave PÚBLICA publishable de Supabase.
-// No coloques una clave service_role ni una clave secreta.
-const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA_PUBLISHABLE";
+const SUPABASE_URL =
+  "https://kuemhhqsssfzrywkbgwz.supabase.co";
 
-const API_URL = `${SUPABASE_URL}/functions/v1/public-booking`;
+// Pega aquí tu clave pública publishable.
+// Nunca coloques una clave secreta o service_role.
 
+const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA";
+
+const API_URL =
+  SUPABASE_URL + "/functions/v1/public-booking";
+
+// =====================================
+// ELEMENTOS DEL FORMULARIO
+// =====================================
+
+const form = document.getElementById("appointmentForm");
 const dateInput = document.getElementById("date");
 const timeInput = document.getElementById("time");
 const helpText = document.getElementById("scheduleHelp");
 const errorBox = document.getElementById("errorMessage");
-const successBox = document.getElementById("ok");
+const successBox = document.getElementById("successMessage");
 const submitButton = document.getElementById("submitButton");
 
-function localDateString(){
+// Fecha local para evitar errores de zona horaria.
+
+function localDateString() {
   const now = new Date();
+
   const year = now.getFullYear();
-  const month = String(now.getMonth()+1).padStart(2,"0");
-  const day = String(now.getDate()).padStart(2,"0");
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
   return `${year}-${month}-${day}`;
 }
 
 dateInput.min = localDateString();
 
-function headers(){
+// =====================================
+// CONEXIÓN CON SUPABASE
+// =====================================
+
+function getHeaders() {
   return {
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_KEY,
-    "Authorization":`Bearer ${SUPABASE_KEY}`
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY
   };
 }
 
-function showError(message){
-  errorBox.textContent = message;
-  errorBox.style.display = "block";
-}
+// =====================================
+// MENSAJES
+// =====================================
 
-function hideMessages(){
+function hideMessages() {
   errorBox.style.display = "none";
   successBox.style.display = "none";
 }
 
-function resetHours(message){
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.style.display = "block";
+}
+
+function resetHours(message) {
   timeInput.innerHTML = "";
+
   const option = document.createElement("option");
   option.value = "";
   option.textContent = message;
+
   timeInput.appendChild(option);
   timeInput.disabled = true;
 }
 
-function validWeekday(dateString){
-  const [year,month,day] = dateString.split("-").map(Number);
-  const dayOfWeek = new Date(year,month-1,day).getDay();
-  return dayOfWeek !== 0;
-}
+// =====================================
+// CONSULTAR HORARIOS DISPONIBLES
+// =====================================
 
-async function loadAvailableHours(){
+async function loadAvailableHours() {
+
   hideMessages();
 
   const date = dateInput.value;
+
   resetHours("Consultando horarios...");
 
-  if(!date) return;
-
-  if(date < localDateString()){
-    resetHours("Selecciona una fecha válida");
-    helpText.textContent = "No puedes seleccionar fechas anteriores.";
+  if (!date) {
+    helpText.textContent =
+      "Selecciona una fecha para consultar los horarios.";
     return;
   }
 
-  if(!validWeekday(date)){
+  if (date < localDateString()) {
+    resetHours("Fecha no válida");
+    helpText.textContent =
+      "No puedes seleccionar fechas anteriores.";
+    return;
+  }
+
+  const [year, month, day] = date.split("-").map(Number);
+  const weekday = new Date(year, month - 1, day).getDay();
+
+  if (weekday === 0) {
     resetHours("Domingo cerrado");
-    helpText.textContent = "El taller no abre los domingos.";
+    helpText.textContent =
+      "El taller no abre los domingos.";
     return;
   }
 
   helpText.textContent = "Consultando disponibilidad...";
 
-  try{
+  try {
+
     const response = await fetch(
-      `${API_URL}?date=${encodeURIComponent(date)}`,
-      {method:"GET",headers:headers()}
+      API_URL + "?date=" + encodeURIComponent(date),
+      {
+        method: "GET",
+        headers: getHeaders()
+      }
     );
 
     const result = await response.json();
 
-    if(!response.ok || result.success === false){
-      throw new Error(result.error || "No se pudo consultar la disponibilidad.");
+    if (!response.ok || result.success === false) {
+      throw new Error(
+        result.error || "No se pudo consultar la disponibilidad."
+      );
     }
 
-    const slots = result.slots || result.available_slots || [];
+    const slots = result.slots || [];
 
     resetHours("Selecciona una hora");
 
-    if(!slots.length){
+    if (!slots.length) {
       resetHours("No hay horarios disponibles");
-      helpText.textContent = "No quedan horarios disponibles para esta fecha.";
+      helpText.textContent =
+        "No quedan horarios disponibles para esta fecha.";
       return;
     }
 
-    slots.forEach(slot=>{
+    slots.forEach(slot => {
+
       const value = typeof slot === "string"
         ? slot
-        : (slot.time || slot.appointment_time || "");
+        : slot.time || slot.appointment_time || "";
 
-      if(!value) return;
+      if (!value) return;
 
       const option = document.createElement("option");
-      option.value = value.slice(0,5);
-      option.textContent = value.slice(0,5);
+
+      option.value = value.slice(0, 5);
+      option.textContent = value.slice(0, 5);
+
       timeInput.appendChild(option);
     });
 
-    if(timeInput.options.length <= 1){
+    if (timeInput.options.length <= 1) {
       resetHours("No hay horarios disponibles");
-      helpText.textContent = "No quedan horarios disponibles para esta fecha.";
+      helpText.textContent =
+        "No quedan horarios disponibles para esta fecha.";
       return;
     }
 
     timeInput.disabled = false;
-    helpText.textContent = "Selecciona uno de los horarios disponibles.";
 
-  }catch(error){
+    helpText.textContent =
+      "Selecciona uno de los horarios disponibles.";
+
+  } catch (error) {
+
     console.error(error);
+
     resetHours("No se pudieron cargar los horarios");
-    helpText.textContent = "Intenta seleccionar nuevamente la fecha.";
-    showError("No fue posible consultar los horarios. Intenta nuevamente.");
+
+    helpText.textContent =
+      "Intenta seleccionar nuevamente la fecha.";
+
+    showError(
+      "No fue posible consultar los horarios. Intenta nuevamente."
+    );
   }
 }
 
-dateInput.addEventListener("change",loadAvailableHours);
+dateInput.addEventListener("change", loadAvailableHours);
 
-document.getElementById("f").addEventListener("submit",async event=>{
+// =====================================
+// REGISTRAR CITA
+// =====================================
+
+form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
+
   hideMessages();
 
-  if(SUPABASE_KEY.includes("PEGA_AQUI")){
+  if (SUPABASE_KEY === "PEGA_AQUI_TU_CLAVE_PUBLICA") {
     showError("Falta configurar la clave pública de Supabase.");
     return;
   }
@@ -278,7 +456,7 @@ document.getElementById("f").addEventListener("submit",async event=>{
   const date = dateInput.value;
   const time = timeInput.value;
 
-  if(!date || !time){
+  if (!date || !time) {
     showError("Selecciona una fecha y un horario disponible.");
     return;
   }
@@ -286,60 +464,88 @@ document.getElementById("f").addEventListener("submit",async event=>{
   submitButton.disabled = true;
   submitButton.textContent = "Registrando cita...";
 
-  try{
+  try {
+
     const payload = {
-      name:document.getElementById("name").value.trim(),
-      phone:document.getElementById("phone").value.trim(),
-      email:document.getElementById("email").value.trim(),
-      brand:document.getElementById("brandVehicle").value.trim(),
-      model:document.getElementById("model").value.trim(),
-      year:document.getElementById("year").value,
-      color:document.getElementById("color").value.trim(),
-      plates:document.getElementById("plates").value.trim(),
-      date:date,
-      time:time,
-      appointment_date:date,
-      appointment_time:time,
-      reason:document.getElementById("service").value,
-      service:document.getElementById("service").value,
-      notes:document.getElementById("notes").value.trim()
+      name: document.getElementById("name").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      email: document.getElementById("email").value.trim(),
+
+      brand: document.getElementById("brandVehicle").value.trim(),
+      model: document.getElementById("model").value.trim(),
+      year: document.getElementById("year").value,
+      color: document.getElementById("color").value.trim(),
+      plates: document.getElementById("plates").value.trim(),
+
+      date: date,
+      time: time,
+
+      appointment_date: date,
+      appointment_time: time,
+
+      reason: document.getElementById("service").value,
+      service: document.getElementById("service").value,
+
+      notes: document.getElementById("notes").value.trim()
     };
 
-    const response = await fetch(API_URL,{
-      method:"POST",
-      headers:headers(),
-      body:JSON.stringify(payload)
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: getHeaders(),
+      body: JSON.stringify(payload)
     });
 
     const result = await response.json();
 
-    if(!response.ok || !result.success){
-      throw new Error(result.error || "No fue posible registrar la cita.");
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "No fue posible registrar la cita."
+      );
     }
 
     document.getElementById("successDetails").textContent =
-      `Fecha: ${date} · Hora: ${time}. Tu cita quedó confirmada.`;
+      "Fecha: " + date + " · Hora: " + time +
+      ". Tu cita quedó confirmada.";
 
-    successBox.style.display = "block";
-    event.target.reset();
-    dateInput.min = localDateString();
-    resetHours("Primero selecciona una fecha");
-    helpText.textContent = "Selecciona una fecha para consultar los horarios.";
-
-    if(result.calendar_synced === false){
+    if (result.calendar_synced === false) {
       document.getElementById("successDetails").textContent +=
         " La cita quedó guardada, pero la sincronización con Google Calendar está pendiente.";
     }
 
-  }catch(error){
+    successBox.style.display = "block";
+
+    form.reset();
+
+    dateInput.min = localDateString();
+
+    resetHours("Primero selecciona una fecha");
+
+    helpText.textContent =
+      "Selecciona una fecha para consultar los horarios.";
+
+  } catch (error) {
+
     console.error(error);
-    showError(error.message || "No fue posible registrar tu cita. Intenta nuevamente.");
-    if(dateInput.value) await loadAvailableHours();
-  }finally{
+
+    showError(
+      error.message ||
+      "No fue posible registrar tu cita. Intenta nuevamente."
+    );
+
+    if (dateInput.value) {
+      await loadAvailableHours();
+    }
+
+  } finally {
+
     submitButton.disabled = false;
     submitButton.textContent = "Confirmar mi cita";
+
   }
+
 });
+
 </script>
+
 </body>
 </html>
